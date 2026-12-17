@@ -1,0 +1,39 @@
+
+# Dependencies
+node_modules/
+
+# Build outputs (Workbench & MV3 Extension)
+dist/
+*.tsbuildinfo
+
+# Vite & Vitest caches / coverage
+.vite/
+coverage/
+
+# Extension packaging artifacts
+*.crx
+*.pem
+*.zip
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local environment files
+.env
+.env.*
+*.local
+
+# Editors & OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+.idea/e
