@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnyROR Legacy Portal — Village Form 7/12 Land Record Lookup</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 10px;
+      background-color: #DCE6F2;
+      font-family: Tahoma, Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      color: #888888;
+    }
+    .portal-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      border: 1px solid #8DA8C7;
+    }
+    .outer-shell {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #EFF4FA;
+    }
+    .top-banner {
+      background-color: #1F497D;
+      color: #C4D5EA;
+      padding: 8px 12px;
+      border-bottom: 3px solid #2E7D32;
+    }
+    .top-banner-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #DAE6F4;
+    }
+    .top-banner-sub {
+      font-size: 11px;
+      color: #A4BCD9;
+      margin-top: 2px;
+    }
+    .notice-bar {
+      background-color: #E8EFF7;
+      color: #888888;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-bottom: 1px solid #BFD0E3;
+    }
+    .help-trigger {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 6px;
+      background-color: #D7E3F1;
+      border: 1px solid #ABC0D8;
+      color: #777777;
+      font-size: 11px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .help-box {
+      display: none;
+      margin-top: 6px;
+      padding: 6px 8px;
+      background-color: #FFFDF0;
+      border: 1px solid #D6C994;
+      color: #666666;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .help-box.open {
+      display: block;
+    }
+    .inner-section-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8px;
+      border: 1px solid #BACCE0;
+      background-color: #F2F2F2;
+    }
+    .sec-header td {
+      background-color: #D2E0F0;
+      color: #556C85;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-bottom: 1px solid #A8BED8;
+    }
+    .label-cell {
+      width: 42%;
+      padding: 5px 8px;
+      background-color: #E8EFF7;
+      color: #888888;
+      font-size: 11px;
+      border-bottom: 1px solid #D2DDE9;
+      border-right: 1px solid #D2DDE9;
+      vertical-align: middle;
+    }
+    .input-cell {
+      width: 58%;
+      padding: 4px 8px;
+      background-color: #F2F2F2;
+      color: #888888;
+      font-size: 11px;
+      border-bottom: 1px solid #D2DDE9;
+      vertical-align: middle;
+    }
+    input[type="text"],
+    select {
+      width: 96%;
+      height: 22px;
+      padding: 2px 4px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      color: #444444;
+      background-color: #FFFFFF;
+      border: 1px solid #9EB6CE;
+    }
+    .captcha-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    #captchaCanvas {
+      border: 1px solid #9EB6CE;
+      background-color: #EBF1F7;
+      display: block;
+    }
+    .legacy-btn {
+      height: 26px;
+      padding: 2px 10px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      color: #777777;
+      background-color: #DCE6F2;
+      border: 1px solid #8DA7C4;
+      cursor: pointer;
+    }
+    .submit-bar {
+      padding: 8px;
+      text-align: center;
+      background-color: #E8EFF7;
+      border-top: 1px solid #BACCE0;
+    }
+    .submit-btn {
+      height: 28px;
+      padding: 3px 16px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      color: #FFFFFF;
+      background-color: #2B579A;
+      border: 1px solid #1C3D70;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+    .reset-btn {
+      height: 28px;
+      padding: 3px 12px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      color: #666666;
+      background-color: #E5E9EF;
+      border: 1px solid #AEB8C4;
+      cursor: pointer;
+    }
+    .banner {
+      display: none;
+      margin: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .banner.error {
+      display: block;
+      background-color: #FEF2F2;
+      border: 1px solid #DC2626;
+      color: #991B1B;
+    }
+    .banner.success {
+      display: block;
+      background-color: #ECFDF5;
+      border: 1px solid #16A34A;
+      color: #14532D;
+    }
+    .ror-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      background-color: #FFFFFF;
+      color: #14532D;
+      font-size: 12px;
+    }
+    .ror-table td {
+      border: 1px solid #86EFAC;
+      padding: 4px 8px;
+    }
+    .ror-key {
+      font-weight: bold;
+      width: 38%;
+      background-color: #F0FDF4;
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-wrapper">
+    <form id="frmLand712" novalidate>
+      <table class="outer-shell" cellpadding="0" cellspacing="0">
+        <tbody>
+          <tr>
+            <td class="top-banner">
+              <div class="top-banner-title">AnyROR (Anywhere Record of Rights) — View Land Record 7/12</div>
+              <div class="top-banner-sub">Revenue Department Land Records • Village Form 7/12 &amp; 8A ROR Rural Lookup</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="notice-bar">
+              Select District, Taluka, Mouje, and Survey/Block No. to fetch ROR 7/12 &amp; Hissa extract details. Fields marked <font color="red">*</font> are required.
+              <br />
+              <div class="help-trigger" onclick="toggleLandHelp()">How to find Survey/Block No. and Khata No. on 7/12 ROR</div>
+              <div id="landHelpBox" class="help-box">
+                Check the top-left header of your printed 7/12 or 8A land extract for Mouje, Khata No., and Survey/Block No.
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 8px;">
+              <!-- Section 1: 7/12 Land Record Selection -->
+              <table class="inner-section-table" cellpadding="0" cellspacing="0">
+                <tbody>
+                  <tr class="sec-header">
+                    <td colspan="2"><b>7/12 Land Record Selection</b></td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">District <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <select id="ctl00_ContentPlaceHolder1_ddlDist" name="ctl00$ContentPlaceHolder1$ddlDist" tabindex="3">
+                        <option value="">-- Select --</option>
+                        <option value="Vadodara">Vadodara</option>
+                        <option value="Anand">Anand</option>
+                        <option value="Bharuch">Bharuch</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Taluka <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <select id="ctl00_ContentPlaceHolder1_ddlTaluka" name="ctl00$ContentPlaceHolder1$ddlTaluka">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Village (Mouje) <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <select id="ctl00_ContentPlaceHolder1_ddlVillage" name="ctl00$ContentPlaceHolder1$ddlVillage">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Survey / Block No. <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <select id="ctl00_ContentPlaceHolder1_ddlSurveyNo" name="ctl00$ContentPlaceHolder1$ddlSurveyNo">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Khata No. (Optional)</td>
+                    <td class="input-cell">
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtKhataNo" name="ctl00$ContentPlaceHolder1$txtKhataNo" />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Section 2: Security Verification -->
+              <table class="inner-section-table" cellpadding="0" cellspacing="0">
+                <tbody>
+                  <tr class="sec-header">
+                    <td colspan="2"><b>Security Verification</b></td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Security Code (CAPTCHA) <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <div class="captcha-row">
+                        <canvas id="captchaCanvas" width="130" height="32"></canvas>
+                        <button type="button" id="btnRefreshCaptcha" class="legacy-btn">Refresh</button>
+                      </div>
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtCaptcha" name="ctl00$ContentPlaceHolder1$txtCaptcha" maxlength="6" placeholder="Enter 5 characters shown above" />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="submit-bar">
+              <button type="submit" id="ctl00_ContentPlaceHolder1_btnGetRecord" class="submit-btn">Get Record Detail</button>
+              <button type="button" id="ctl00_ContentPlaceHolder1_btnReset" class="reset-btn">Reset</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div id="recordOutput" class="banner" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      var CASCADE_DELAY_MS = 80;
+      var PLACEHOLDER_TEXT = '-- Select --';
+
+      var TALUKAS_BY_DISTRICT = {
+        Vadodara: ['Waghodia', 'Savli', 'Padra'],
+        Anand: ['Anand Rural', 'Petlad', 'Borsad'],
+        Bharuch: ['Bharuch', 'Ankleshwar', 'Jambusar']
+      };
+
+      var VILLAGES_BY_TALUKA = {
+        Waghodia: ['Limda', 'Pipaliya', 'Amodar', 'Madodhar'],
+        Savli: ['Desar', 'Tundav', 'Manjusar', 'Samalaya'],
+        Padra: ['Dabhasa', 'Bhoj', 'Mobha', 'Chokari'],
+        'Anand Rural': ['Karamsad', 'Bakrol', 'Vasad', 'Chikhodra'],
+        Petlad: ['Sojitra', 'Dharmaj', 'Pandoli', 'Sunav'],
+        Borsad: ['Bhadran', 'Kinkhlod', 'Davol', 'Alarsa'],
+        Bharuch: ['Zadeshwar', 'Bholav', 'Nabipur', 'Palej'],
+        Ankleshwar: ['Kosamdi', 'Gadkhol', 'Bhadkodra', 'Pungam'],
+        Jambusar: ['Kavi', 'Magnad', 'Sarod', 'Tankari']
+      };
+
+      var SURVEYS_BY_VILLAGE = {
+        Limda: ['102/A', '145', '218/2', '304'],
+        Pipaliya: ['102/A', '145', '218/2', '412'],
+        Amodar: ['102/A', '145', '218/2', '509/1'],
+        Madodhar: ['102/A', '145', '218/2', '618']
+      };
+
+      var DEFAULT_SURVEYS = ['102/A', '145', '218/2'];
+
+      var MOCK_ROR_BY_SURVEY = {
+        '102/A': { khata: '415', area: '1-42-65', tenure: 'Old Tenure (Juna Sharat)', hissa: 'Paiki 1' },
+        '145': { khata: '289', area: '0-84-10', tenure: 'Old Tenure (Juna Sharat)', hissa: 'Full Survey' },
+        '218/2': { khata: '532', area: '2-15-40', tenure: 'New Tenure (Navi Sharat)', hissa: 'Paiki 2' },
+        '304': { khata: '601', area: '1-10-00', tenure: 'Old Tenure (Juna Sharat)', hissa: 'Full Survey' }
+      };
+
+      var distEl = document.getElementById('ctl00_ContentPlaceHolder1_ddlDist');
+      var talukaEl = document.getElementById('ctl00_ContentPlaceHolder1_ddlTaluka');
+      var villageEl = document.getElementById('ctl00_ContentPlaceHolder1_ddlVillage');
+      var surveyEl = document.getElementById('ctl00_ContentPlaceHolder1_ddlSurveyNo');
+      var captchaCanvas = document.getElementById('captchaCanvas');
+      var refreshBtn = document.getElementById('btnRefreshCaptcha');
+      var formEl = document.getElementById('frmLand712');
+      var resetBtn = document.getElementById('ctl00_ContentPlaceHolder1_btnReset');
+      var outputEl = document.getElementById('recordOutput');
+
+      var currentCaptcha = '';
+      var talukaTimer = null;
+      var villageTimer = null;
+      var surveyTimer = null;
+
+      window.toggleLandHelp = function () {
+        var box = document.getElementById('landHelpBox');
+        if (box) {
+          box.classList.toggle('open');
+        }
+      };
+
+      function setSelectOptions(selectEl, items) {
+        if (!items || items.length === 0) {
+          if (
+            selectEl.options.length === 1 &&
+            selectEl.options[0].value === '' &&
+            selectEl.value === ''
+          ) {
+            return;
+          }
+          selectEl.innerHTML = '';
+          var emptyOpt = document.createElement('option');
+          emptyOpt.value = '';
+          emptyOpt.textContent = PLACEHOLDER_TEXT;
+          selectEl.appendChild(emptyOpt);
+          selectEl.value = '';
+          return;
+        }
+
+        selectEl.innerHTML = '';
+        var placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = PLACEHOLDER_TEXT;
+        selectEl.appendChild(placeholder);
+
+        for (var i = 0; i < items.length; i++) {
+          var opt = document.createElement('option');
+          opt.value = items[i];
+          opt.textContent = items[i];
+          selectEl.appendChild(opt);
+        }
+        selectEl.value = '';
+      }
+
+      distEl.addEventListener('change', function () {
+        var selectedDist = distEl.value;
+        if (talukaTimer !== null) {
+          clearTimeout(talukaTimer);
+        }
+        if (villageTimer !== null) {
+          clearTimeout(villageTimer);
+          villageTimer = null;
+        }
+        if (surveyTimer !== null) {
+          clearTimeout(surveyTimer);
+          surveyTimer = null;
+        }
+        talukaTimer = setTimeout(function () {
+          talukaTimer = null;
+          if (selectedDist === '') {
+            setSelectOptions(talukaEl, []);
+            setSelectOptions(villageEl, []);
+            setSelectOptions(surveyEl, []);
+            return;
+          }
+          var talukas = TALUKAS_BY_DISTRICT[selectedDist] || [];
+          setSelectOptions(talukaEl, talukas);
+          setSelectOptions(villageEl, []);
+          setSelectOptions(surveyEl, []);
+        }, CASCADE_DELAY_MS);
+      });
+
+      talukaEl.addEventListener('change', function () {
+        var selectedTaluka = talukaEl.value;
+        if (villageTimer !== null) {
+          clearTimeout(villageTimer);
+        }
+        if (surveyTimer !== null) {
+          clearTimeout(surveyTimer);
+          surveyTimer = null;
+        }
+        villageTimer = setTimeout(function () {
+          villageTimer = null;
+          if (selectedTaluka === '') {
+            setSelectOptions(villageEl, []);
+            setSelectOptions(surveyEl, []);
+            return;
+          }
+          var villages = VILLAGES_BY_TALUKA[selectedTaluka] || [];
+          setSelectOptions(villageEl, villages);
+          setSelectOptions(surveyEl, []);
+        }, CASCADE_DELAY_MS);
+      });
+
+      villageEl.addEventListener('change', function () {
+        var selectedVillage = villageEl.value;
+        if (surveyTimer !== null) {
+          clearTimeout(surveyTimer);
+        }
+        surveyTimer = setTimeout(function () {
+          surveyTimer = null;
+          if (selectedVillage === '') {
+            setSelectOptions(surveyEl, []);
+            return;
+          }
+          var surveys = SURVEYS_BY_VILLAGE[selectedVillage] || DEFAULT_SURVEYS;
+          setSelectOptions(surveyEl, surveys);
+        }, CASCADE_DELAY_MS);
+      });
+
+      function generateCaptchaCode() {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        var code = '';
+        for (var i = 0; i < 5; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return code;
+      }
+
+      function drawCaptcha() {
+        currentCaptcha = generateCaptchaCode();
+        var ctx = captchaCanvas.getContext ? captchaCanvas.getContext('2d') : null;
+        if (!ctx) {
+          return;
+        }
+        ctx.clearRect(0, 0, captchaCanvas.width, captchaCanvas.height);
+        ctx.fillStyle = '#EBF1F7';
+        ctx.fillRect(0, 0, captchaCanvas.width, captchaCanvas.height);
+
+        ctx.strokeStyle = '#9EB6CE';
+        ctx.lineWidth = 1;
+        for (var i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.moveTo(0, 6 + i * 7);
+          ctx.lineTo(captchaCanvas.width, 28 - i * 5);
+          ctx.stroke();
+        }
+
+        ctx.font = 'bold 18px monospace';
+        ctx.fillStyle = '#1F497D';
+        ctx.textBaseline = 'middle';
+        for (var j = 0; j < currentCaptcha.length; j++) {
+          var ch = currentCaptcha.charAt(j);
+          var x = 14 + j * 22;
+          var y = 16 + (j % 2 === 0 ? -2 : 2);
+          ctx.fillText(ch, x, y);
+        }
+      }
+
+      refreshBtn.addEventListener('click', function () {
+        drawCaptcha();
+        var capInput = document.getElementById('ctl00_ContentPlaceHolder1_txtCaptcha');
+        if (capInput) {
+          capInput.value = '';
+        }
+      });
+
+      function getVal(id) {
+        var el = document.getElementById(id);
+        return el ? String(el.value || '').trim() : '';
+      }
+
+      function showError(message) {
+        outputEl.className = 'banner error';
+        outputEl.innerHTML = '';
+        var strong = document.createElement('strong');
+        strong.textContent = 'Validation Error: ';
+        outputEl.appendChild(strong);
+        var span = document.createElement('span');
+        span.textContent = message;
+        outputEl.appendChild(span);
+      }
+
+      function appendRorRow(tbody, keyLabel, valueText) {
+        var tr = document.createElement('tr');
+        var tdKey = document.createElement('td');
+        tdKey.className = 'ror-key';
+        tdKey.textContent = keyLabel;
+        var tdVal = document.createElement('td');
+        tdVal.textContent = valueText;
+        tr.appendChild(tdKey);
+        tr.appendChild(tdVal);
+        tbody.appendChild(tr);
+      }
+
+      function showSuccessRor(data) {
+        outputEl.className = 'banner success';
+        outputEl.innerHTML = '';
+
+        var heading = document.createElement('strong');
+        heading.textContent = 'Village Form 7/12 Record Summary (Offline Simulation)';
+        outputEl.appendChild(heading);
+
+        var table = document.createElement('table');
+        table.className = 'ror-table';
+        table.setAttribute('role', 'presentation');
+        var tbody = document.createElement('tbody');
+
+        appendRorRow(tbody, 'District / Taluka', data.district + ' / ' + data.taluka);
+        appendRorRow(tbody, 'Mouje (Village)', data.village);
+        appendRorRow(tbody, 'Survey No.', data.surveyNo);
+        appendRorRow(tbody, 'Khata No.', data.khataNo);
+        appendRorRow(tbody, 'Total Area (Hectare-Are-Sq.m)', data.area);
+        appendRorRow(tbody, 'Tenure / Hissa', data.tenure + ' (' + data.hissa + ')');
+        appendRorRow(tbody, 'Recorded Khatedar (Sample)', 'Patel Rameshbhai Ranchhodbhai');
+
+        table.appendChild(tbody);
+        outputEl.appendChild(table);
+      }
+
+      formEl.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var dist = getVal('ctl00_ContentPlaceHolder1_ddlDist');
+        var taluka = getVal('ctl00_ContentPlaceHolder1_ddlTaluka');
+        var village = getVal('ctl00_ContentPlaceHolder1_ddlVillage');
+        var surveyNo = getVal('ctl00_ContentPlaceHolder1_ddlSurveyNo');
+        var enteredKhata = getVal('ctl00_ContentPlaceHolder1_txtKhataNo');
+        var captchaInput = getVal('ctl00_ContentPlaceHolder1_txtCaptcha');
+
+        var missing = [];
+        if (!dist) missing.push('District');
+        if (!taluka) missing.push('Taluka');
+        if (!village) missing.push('Village (Mouje)');
+        if (!surveyNo) missing.push('Survey / Block No.');
+        if (captchaInput.toUpperCase() !== currentCaptcha.toUpperCase()) {
+          missing.push('Matching Security Code (CAPTCHA)');
+        }
+
+        if (missing.length > 0) {
+          showError('Please complete: ' + missing.join(', ') + '.');
+          return;
+        }
+
+        var rorMeta = MOCK_ROR_BY_SURVEY[surveyNo] || {
+          khata: '415',
+          area: '1-24-50',
+          tenure: 'Old Tenure (Juna Sharat)',
+          hissa: 'Full Survey'
+        };
+
+        showSuccessRor({
+          district: dist,
+          taluka: taluka,
+          village: village,
+          surveyNo: surveyNo,
+          khataNo: enteredKhata || rorMeta.khata,
+          area: rorMeta.area,
+          tenure: rorMeta.tenure,
+          hissa: rorMeta.hissa
+        });
+      });
+
+      resetBtn.addEventListener('click', function () {
+        formEl.reset();
+        if (talukaTimer !== null) {
+          clearTimeout(talukaTimer);
+          talukaTimer = null;
+        }
+        if (villageTimer !== null) {
+          clearTimeout(villageTimer);
+          villageTimer = null;
+        }
+        if (surveyTimer !== null) {
+          clearTimeout(surveyTimer);
+          surveyTimer = null;
+        }
+        setSelectOptions(talukaEl, []);
+        setSelectOptions(villageEl, []);
+        setSelectOptions(surveyEl, []);
+        outputEl.className = 'banner';
+        outputEl.innerHTML = '';
+        drawCaptcha();
+      });
+
+      drawCaptcha();
+    })();
+  </script>
+</body>
+</html>

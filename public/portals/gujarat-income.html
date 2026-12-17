@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Gujarat Legacy Portal — Income &amp; Domicile Certificate</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 10px;
+      background-color: #E4EAF2;
+      font-family: Tahoma, Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      color: #888888;
+    }
+    .portal-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      border: 1px solid #9EB6CE;
+    }
+    .outer-shell {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #F2F2F2;
+    }
+    .top-banner {
+      background-color: #2B4C7E;
+      color: #C7D6EA;
+      padding: 8px 12px;
+      border-bottom: 3px solid #D97706;
+    }
+    .top-banner-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #DCE6F5;
+      margin: 0;
+    }
+    .top-banner-sub {
+      font-size: 11px;
+      color: #A9BDD8;
+      margin-top: 2px;
+    }
+    .notice-bar {
+      background-color: #E8EFF7;
+      color: #888888;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-bottom: 1px solid #C6D5E6;
+    }
+    .help-trigger {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 6px;
+      background-color: #DDE7F2;
+      border: 1px solid #B6C7DA;
+      color: #777777;
+      font-size: 11px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .help-box {
+      display: none;
+      margin-top: 6px;
+      padding: 6px 8px;
+      background-color: #FFFDF0;
+      border: 1px solid #D6C994;
+      color: #666666;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .help-box.open {
+      display: block;
+    }
+    .inner-section-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8px;
+      border: 1px solid #C3D0DF;
+      background-color: #F2F2F2;
+    }
+    .sec-header td {
+      background-color: #D5E2F2;
+      color: #5C728A;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-bottom: 1px solid #AFC2D9;
+    }
+    .label-cell {
+      width: 42%;
+      padding: 5px 8px;
+      background-color: #E8EFF7;
+      color: #888888;
+      font-size: 11px;
+      border-bottom: 1px solid #D7E1EC;
+      border-right: 1px solid #D7E1EC;
+      vertical-align: middle;
+    }
+    .input-cell {
+      width: 58%;
+      padding: 4px 8px;
+      background-color: #F2F2F2;
+      color: #888888;
+      font-size: 11px;
+      border-bottom: 1px solid #D7E1EC;
+      vertical-align: middle;
+    }
+    .decl-cell {
+      padding: 6px 8px;
+      background-color: #F2F2F2;
+      color: #888888;
+      font-size: 11px;
+      border-bottom: 1px solid #D7E1EC;
+      line-height: 1.4;
+    }
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 96%;
+      height: 22px;
+      padding: 2px 4px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      color: #444444;
+      background-color: #FFFFFF;
+      border: 1px solid #9EB6CE;
+    }
+    textarea {
+      width: 96%;
+      height: 38px;
+      padding: 2px 4px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      color: #444444;
+      background-color: #FFFFFF;
+      border: 1px solid #9EB6CE;
+      resize: vertical;
+    }
+    input[type="radio"],
+    input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      vertical-align: middle;
+      margin: 0 3px 0 0;
+    }
+    .inline-opt {
+      color: #888888;
+      font-size: 11px;
+      margin-right: 10px;
+    }
+    .captcha-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    #captchaCanvas {
+      border: 1px solid #9EB6CE;
+      background-color: #EBF1F7;
+      display: block;
+    }
+    .legacy-btn {
+      height: 26px;
+      padding: 2px 10px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      color: #777777;
+      background-color: #DCE6F2;
+      border: 1px solid #8DA7C4;
+      cursor: pointer;
+    }
+    .submit-bar {
+      padding: 8px;
+      text-align: center;
+      background-color: #E8EFF7;
+      border-top: 1px solid #C3D0DF;
+    }
+    .submit-btn {
+      height: 28px;
+      padding: 3px 16px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      color: #FFFFFF;
+      background-color: #4F76A8;
+      border: 1px solid #355884;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+    .reset-btn {
+      height: 28px;
+      padding: 3px 12px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      color: #666666;
+      background-color: #E5E9EF;
+      border: 1px solid #AEB8C4;
+      cursor: pointer;
+    }
+    .banner {
+      display: none;
+      margin: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .banner.error {
+      display: block;
+      background-color: #FEF2F2;
+      border: 1px solid #DC2626;
+      color: #991B1B;
+    }
+    .banner.success {
+      display: block;
+      background-color: #ECFDF5;
+      border: 1px solid #16A34A;
+      color: #14532D;
+    }
+    .note-muted {
+      color: #999999;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-wrapper">
+    <form id="frmIncomeCert" novalidate>
+      <table class="outer-shell" cellpadding="0" cellspacing="0">
+        <tbody>
+          <tr>
+            <td class="top-banner">
+              <div class="top-banner-title">Revenue Department — Application for Income &amp; Domicile Certificate</div>
+              <div class="top-banner-sub">Citizen Service Portal (Form Ref: INC-DOM-204) • Processed at Concerned Mamlatdar Office</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="notice-bar">
+              Fields marked with <font color="red">*</font> are mandatory. Ensure Ration Card BarCode No. and Taluka match your Domicile Affidavit before submission.
+              <br />
+              <div class="help-trigger" onclick="togglePortalHelp()">Click here for Mamlatdar Office &amp; Domicile Affidavit Checklist</div>
+              <div id="portalHelpBox" class="help-box">
+                Keep ready: (1) Aadhaar Card, (2) Ration Card BarCode No., (3) Khata No. if agricultural landowner, and (4) Parishisht / Domicile Affidavit details.
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 8px;">
+              <!-- Section 1: Applicant Personal Details -->
+              <table class="inner-section-table" cellpadding="0" cellspacing="0">
+                <tbody>
+                  <tr class="sec-header">
+                    <td colspan="2"><b>Applicant Personal Details</b></td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Applicant Full Name <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtAppNm" name="ctl00$ContentPlaceHolder1$txtAppNm" tabindex="5" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Father / Husband Name (C/O) <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtFthNm" name="ctl00$ContentPlaceHolder1$txtFthNm" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Mother's Name <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtMthNm" name="ctl00$ContentPlaceHolder1$txtMthNm" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Gender <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <input type="radio" id="ctl00_ContentPlaceHolder1_rdoGender_0" name="ctl00$ContentPlaceHolder1$rdoGender" value="Male" /><span class="inline-opt">Male</span>
+                      <input type="radio" id="ctl00_ContentPlaceHolder1_rdoGender_1" name="ctl00$ContentPlaceHolder1$rdoGender" value="Female" /><span class="inline-opt">Female</span>
+                      <input type="radio" id="ctl00_ContentPlaceHolder1_rdoGender_2" name="ctl00$ContentPlaceHolder1$rdoGender" value="Other" /><span class="inline-opt">Other</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Date of Birth (DD/MM/YYYY) <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtDob" name="ctl00$ContentPlaceHolder1$txtDob" placeholder="DD/MM/YYYY" maxlength="10" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Applicant Mobile No. <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtMobNo" name="ctl00$ContentPlaceHolder1$txtMobNo" maxlength="10" tabindex="7" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell"><label for="ctl00_ContentPlaceHolder1_txtEmail">Email Address</label></td>
+                    <td class="input-cell">
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtEmail" name="ctl00$ContentPlaceHolder1$txtEmail" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Aadhaar Card Number <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtAadhaar" name="ctl00$ContentPlaceHolder1$txtAadhaar" maxlength="12" />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Section 2: Residential Address -->
+              <table class="inner-section-table" cellpadding="0" cellspacing="0">
+                <tbody>
+                  <tr class="sec-header">
+                    <td colspan="2"><b>Residential Address</b></td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">District <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <select id="ctl00_ContentPlaceHolder1_ddlDist" name="ctl00$ContentPlaceHolder1$ddlDist">
+                        <option value="">-- Select --</option>
+                        <option value="Vadodara">Vadodara</option>
+                        <option value="Ahmedabad">Ahmedabad</option>
+                        <option value="Surat">Surat</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Taluka <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <select id="ctl00_ContentPlaceHolder1_ddlTaluka" name="ctl00$ContentPlaceHolder1$ddlTaluka">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Village / Town (Mouje) <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <select id="ctl00_ContentPlaceHolder1_ddlVillage" name="ctl00$ContentPlaceHolder1$ddlVillage">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">PIN Code <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtPin" name="ctl00$ContentPlaceHolder1$txtPin" maxlength="6" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Residential Address (House No. / Street / Locality) <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <textarea id="ctl00_ContentPlaceHolder1_txtAddr" name="ctl00$ContentPlaceHolder1$txtAddr"></textarea>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Years of Residence in State</td>
+                    <td class="input-cell">
+                      <input type="number" id="ctl00_ContentPlaceHolder1_txtResideYrs" name="ctl00$ContentPlaceHolder1$txtResideYrs" min="0" max="100" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Mamlatdar Office Circle</td>
+                    <td class="input-cell">
+                      <select id="ctl00_ContentPlaceHolder1_ddlMamlatdarCircle" name="ctl00$ContentPlaceHolder1$ddlMamlatdarCircle">
+                        <option value="">-- Select --</option>
+                        <option value="City East">City East</option>
+                        <option value="City West">City West</option>
+                        <option value="Taluka HQ">Taluka HQ</option>
+                        <option value="Rural Circle">Rural Circle</option>
+                      </select>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Section 3: Ration Card & Family Income -->
+              <table class="inner-section-table" cellpadding="0" cellspacing="0">
+                <tbody>
+                  <tr class="sec-header">
+                    <td colspan="2"><b>Ration Card &amp; Family Income</b></td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Ration Card BarCode No. <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtRationNo" name="ctl00$ContentPlaceHolder1$txtRationNo" maxlength="16" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Caste Category <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <select id="ctl00_ContentPlaceHolder1_ddlCasteCat" name="ctl00$ContentPlaceHolder1$ddlCasteCat">
+                        <option value="">-- Select --</option>
+                        <option value="General">General</option>
+                        <option value="SC">SC</option>
+                        <option value="ST">ST</option>
+                        <option value="SEBC">SEBC / OBC</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Non-Creamy Layer / Creamy Layer Certificate Held?</td>
+                    <td class="input-cell">
+                      <input type="radio" id="ctl00_ContentPlaceHolder1_rdoCreamyLayer_0" name="ctl00$ContentPlaceHolder1$rdoCreamyLayer" value="Yes" /><span class="inline-opt">Yes</span>
+                      <input type="radio" id="ctl00_ContentPlaceHolder1_rdoCreamyLayer_1" name="ctl00$ContentPlaceHolder1$rdoCreamyLayer" value="No" /><span class="inline-opt">No</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Occupation <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <select id="ctl00_ContentPlaceHolder1_ddlOcc" name="ctl00$ContentPlaceHolder1$ddlOcc">
+                        <option value="">-- Select --</option>
+                        <option value="Agriculture">Agriculture / Farming</option>
+                        <option value="Labour">Daily Wage Labour</option>
+                        <option value="Service">Salaried Service</option>
+                        <option value="Business">Self-Employed / Business</option>
+                        <option value="Student">Student</option>
+                        <option value="Homemaker">Homemaker</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Annual Family Income (INR) <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <input type="number" id="ctl00_ContentPlaceHolder1_txtAnnualInc" name="ctl00$ContentPlaceHolder1$txtAnnualInc" min="0" max="99999999" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Total Family Members <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <input type="number" id="ctl00_ContentPlaceHolder1_txtFamilyCount" name="ctl00$ContentPlaceHolder1$txtFamilyCount" min="1" max="30" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">BPL Card Holder? <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <input type="radio" id="ctl00_ContentPlaceHolder1_rdoBpl_0" name="ctl00$ContentPlaceHolder1$rdoBpl" value="Yes" /><span class="inline-opt">Yes</span>
+                      <input type="radio" id="ctl00_ContentPlaceHolder1_rdoBpl_1" name="ctl00$ContentPlaceHolder1$rdoBpl" value="No" /><span class="inline-opt">No</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Khata No. (If Landowner)</td>
+                    <td class="input-cell">
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtKhataNo" name="ctl00$ContentPlaceHolder1$txtKhataNo" />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Section 4: Verification & Declaration -->
+              <table class="inner-section-table" cellpadding="0" cellspacing="0">
+                <tbody>
+                  <tr class="sec-header">
+                    <td colspan="2"><b>Verification &amp; Declaration</b></td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Purpose of Certificate <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <select id="ctl00_ContentPlaceHolder1_ddlPurpose" name="ctl00$ContentPlaceHolder1$ddlPurpose">
+                        <option value="">-- Select --</option>
+                        <option value="Education">Education / Scholarship</option>
+                        <option value="Welfare Scheme">Government Welfare Scheme</option>
+                        <option value="EWS">EWS / Income Proof</option>
+                        <option value="Domicile Verification">Domicile Verification</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Supporting Proofs Attached (Parishisht / Affidavit)</td>
+                    <td class="input-cell">
+                      <input type="checkbox" id="ctl00_ContentPlaceHolder1_chkDocs_0" name="ctl00$ContentPlaceHolder1$chkDocs" value="Aadhaar Copy" /><span class="inline-opt">Aadhaar Copy</span>
+                      <input type="checkbox" id="ctl00_ContentPlaceHolder1_chkDocs_1" name="ctl00$ContentPlaceHolder1$chkDocs" value="Ration Card Copy" /><span class="inline-opt">Ration Card Copy</span>
+                      <input type="checkbox" id="ctl00_ContentPlaceHolder1_chkDocs_2" name="ctl00$ContentPlaceHolder1$chkDocs" value="Domicile Affidavit" /><span class="inline-opt">Domicile Affidavit</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label-cell">Security Code (CAPTCHA) <font color="red">*</font></td>
+                    <td class="input-cell">
+                      <div class="captcha-row">
+                        <canvas id="captchaCanvas" width="130" height="32"></canvas>
+                        <button type="button" id="btnRefreshCaptcha" class="legacy-btn">Refresh</button>
+                      </div>
+                      <input type="text" id="ctl00_ContentPlaceHolder1_txtCaptcha" name="ctl00$ContentPlaceHolder1$txtCaptcha" maxlength="6" placeholder="Enter 5 characters shown above" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" class="decl-cell">
+                      <input type="checkbox" id="ctl00_ContentPlaceHolder1_chkDeclaration" name="ctl00$ContentPlaceHolder1$chkDeclaration" />
+                      <span>I hereby solemnly declare that all details, family income, and domicile affidavit statements furnished above are true and correct to the best of my knowledge. <font color="red">*</font></span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="submit-bar">
+              <button type="submit" id="ctl00_ContentPlaceHolder1_btnSubmit" class="submit-btn">Submit Application</button>
+              <button type="button" id="ctl00_ContentPlaceHolder1_btnReset" class="reset-btn">Reset Form</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div id="submitBanner" class="banner" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      var CASCADE_DELAY_MS = 80;
+      var PLACEHOLDER_TEXT = '-- Select --';
+
+      var TALUKAS_BY_DISTRICT = {
+        Vadodara: ['Waghodia', 'Vadodara Rural', 'Savli', 'Padra', 'Karjan'],
+        Ahmedabad: ['Daskroi', 'Sanand', 'Dholka', 'Bavla', 'Viramgam'],
+        Surat: ['Choryasi', 'Olpad', 'Kamrej', 'Bardoli', 'Mandvi']
+      };
+
+      var VILLAGES_BY_TALUKA = {
+        Waghodia: ['Limda', 'Pipaliya', 'Amodar', 'Madodhar'],
+        'Vadodara Rural': ['Bhayli', 'Sevasi', 'Undera', 'Koyali'],
+        Savli: ['Desar', 'Tundav', 'Manjusar', 'Samalaya'],
+        Padra: ['Dabhasa', 'Bhoj', 'Mobha', 'Chokari'],
+        Karjan: ['Miyagam', 'Kandari', 'Handod', 'Sadhli'],
+        Daskroi: ['Bopal', 'Aslali', 'Jetalpur', 'Bareja'],
+        Sanand: ['Bol', 'Chharodi', 'Godhavi', 'Telav'],
+        Dholka: ['Koth', 'Vautha', 'Ambaliyara', 'Chaloda'],
+        Bavla: ['Kerala', 'Bagodara', 'Kavitha', 'Rasam'],
+        Viramgam: ['Hansalpur', 'Mandal', 'Karakthal', 'Dumana'],
+        Choryasi: ['Dumas', 'Sachin', 'Hajira', 'Bhimrad'],
+        Olpad: ['Sayan', 'Kim', 'Karanj', 'Morthana'],
+        Kamrej: ['Kathor', 'Vav', 'Kholvad', 'Laskana'],
+        Bardoli: ['Kadod', 'Madhi', 'Mota', 'Varad'],
+        Mandvi: ['Tadkeshwar', 'Areth', 'Bodhan', 'Godavadi']
+      };
+
+      var distEl = document.getElementById('ctl00_ContentPlaceHolder1_ddlDist');
+      var talukaEl = document.getElementById('ctl00_ContentPlaceHolder1_ddlTaluka');
+      var villageEl = document.getElementById('ctl00_ContentPlaceHolder1_ddlVillage');
+      var captchaCanvas = document.getElementById('captchaCanvas');
+      var refreshBtn = document.getElementById('btnRefreshCaptcha');
+      var formEl = document.getElementById('frmIncomeCert');
+      var resetBtn = document.getElementById('ctl00_ContentPlaceHolder1_btnReset');
+      var bannerEl = document.getElementById('submitBanner');
+
+      var currentCaptcha = '';
+      var talukaTimer = null;
+      var villageTimer = null;
+
+      window.togglePortalHelp = function () {
+        var box = document.getElementById('portalHelpBox');
+        if (box) {
+          box.classList.toggle('open');
+        }
+      };
+
+      function setSelectOptions(selectEl, items) {
+        if (!items || items.length === 0) {
+          if (
+            selectEl.options.length === 1 &&
+            selectEl.options[0].value === '' &&
+            selectEl.value === ''
+          ) {
+            return;
+          }
+          selectEl.innerHTML = '';
+          var emptyOpt = document.createElement('option');
+          emptyOpt.value = '';
+          emptyOpt.textContent = PLACEHOLDER_TEXT;
+          selectEl.appendChild(emptyOpt);
+          selectEl.value = '';
+          return;
+        }
+
+        selectEl.innerHTML = '';
+        var placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = PLACEHOLDER_TEXT;
+        selectEl.appendChild(placeholder);
+
+        for (var i = 0; i < items.length; i++) {
+          var opt = document.createElement('option');
+          opt.value = items[i];
+          opt.textContent = items[i];
+          selectEl.appendChild(opt);
+        }
+        selectEl.value = '';
+      }
+
+      distEl.addEventListener('change', function () {
+        var selectedDist = distEl.value;
+        if (talukaTimer !== null) {
+          clearTimeout(talukaTimer);
+        }
+        if (villageTimer !== null) {
+          clearTimeout(villageTimer);
+          villageTimer = null;
+        }
+        talukaTimer = setTimeout(function () {
+          talukaTimer = null;
+          if (selectedDist === '') {
+            setSelectOptions(talukaEl, []);
+            setSelectOptions(villageEl, []);
+            return;
+          }
+          var talukas = TALUKAS_BY_DISTRICT[selectedDist] || [];
+          setSelectOptions(talukaEl, talukas);
+          setSelectOptions(villageEl, []);
+        }, CASCADE_DELAY_MS);
+      });
+
+      talukaEl.addEventListener('change', function () {
+        var selectedTaluka = talukaEl.value;
+        if (villageTimer !== null) {
+          clearTimeout(villageTimer);
+        }
+        villageTimer = setTimeout(function () {
+          villageTimer = null;
+          if (selectedTaluka === '') {
+            setSelectOptions(villageEl, []);
+            return;
+          }
+          var villages = VILLAGES_BY_TALUKA[selectedTaluka] || [];
+          setSelectOptions(villageEl, villages);
+        }, CASCADE_DELAY_MS);
+      });
+
+      function generateCaptchaCode() {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        var code = '';
+        for (var i = 0; i < 5; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return code;
+      }
+
+      function drawCaptcha() {
+        currentCaptcha = generateCaptchaCode();
+        var ctx = captchaCanvas.getContext ? captchaCanvas.getContext('2d') : null;
+        if (!ctx) {
+          return;
+        }
+        ctx.clearRect(0, 0, captchaCanvas.width, captchaCanvas.height);
+        ctx.fillStyle = '#EBF1F7';
+        ctx.fillRect(0, 0, captchaCanvas.width, captchaCanvas.height);
+
+        ctx.strokeStyle = '#9EB6CE';
+        ctx.lineWidth = 1;
+        for (var i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.moveTo(0, 6 + i * 7);
+          ctx.lineTo(captchaCanvas.width, 28 - i * 5);
+          ctx.stroke();
+        }
+
+        ctx.font = 'bold 18px monospace';
+        ctx.fillStyle = '#1E3A5F';
+        ctx.textBaseline = 'middle';
+        for (var j = 0; j < currentCaptcha.length; j++) {
+          var ch = currentCaptcha.charAt(j);
+          var x = 14 + j * 22;
+          var y = 16 + (j % 2 === 0 ? -2 : 2);
+          ctx.fillText(ch, x, y);
+        }
+      }
+
+      refreshBtn.addEventListener('click', function () {
+        drawCaptcha();
+        var capInput = document.getElementById('ctl00_ContentPlaceHolder1_txtCaptcha');
+        if (capInput) {
+          capInput.value = '';
+        }
+      });
+
+      function isCheckedRadio(name) {
+        var radios = document.getElementsByName(name);
+        for (var i = 0; i < radios.length; i++) {
+          if (radios[i].checked) {
+            return radios[i].value;
+          }
+        }
+        return '';
+      }
+
+      function getVal(id) {
+        var el = document.getElementById(id);
+        return el ? String(el.value || '').trim() : '';
+      }
+
+      function showBanner(kind, titleText, lines) {
+        bannerEl.className = 'banner ' + kind;
+        bannerEl.innerHTML = '';
+        var title = document.createElement('strong');
+        title.textContent = titleText;
+        bannerEl.appendChild(title);
+
+        for (var i = 0; i < lines.length; i++) {
+          var lineEl = document.createElement('div');
+          lineEl.textContent = lines[i];
+          bannerEl.appendChild(lineEl);
+        }
+      }
+
+      formEl.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var missing = [];
+        var appName = getVal('ctl00_ContentPlaceHolder1_txtAppNm');
+        var fthName = getVal('ctl00_ContentPlaceHolder1_txtFthNm');
+        var mthName = getVal('ctl00_ContentPlaceHolder1_txtMthNm');
+        var gender = isCheckedRadio('ctl00$ContentPlaceHolder1$rdoGender');
+        var dob = getVal('ctl00_ContentPlaceHolder1_txtDob');
+        var mobile = getVal('ctl00_ContentPlaceHolder1_txtMobNo').replace(/\s+/g, '');
+        var aadhaar = getVal('ctl00_ContentPlaceHolder1_txtAadhaar').replace(/\s+/g, '');
+        var dist = getVal('ctl00_ContentPlaceHolder1_ddlDist');
+        var taluka = getVal('ctl00_ContentPlaceHolder1_ddlTaluka');
+        var village = getVal('ctl00_ContentPlaceHolder1_ddlVillage');
+        var pin = getVal('ctl00_ContentPlaceHolder1_txtPin');
+        var addr = getVal('ctl00_ContentPlaceHolder1_txtAddr');
+        var ration = getVal('ctl00_ContentPlaceHolder1_txtRationNo');
+        var caste = getVal('ctl00_ContentPlaceHolder1_ddlCasteCat');
+        var occ = getVal('ctl00_ContentPlaceHolder1_ddlOcc');
+        var income = getVal('ctl00_ContentPlaceHolder1_txtAnnualInc');
+        var familyCount = getVal('ctl00_ContentPlaceHolder1_txtFamilyCount');
+        var bpl = isCheckedRadio('ctl00$ContentPlaceHolder1$rdoBpl');
+        var purpose = getVal('ctl00_ContentPlaceHolder1_ddlPurpose');
+        var captchaInput = getVal('ctl00_ContentPlaceHolder1_txtCaptcha');
+        var consentEl = document.getElementById('ctl00_ContentPlaceHolder1_chkDeclaration');
+
+        if (!appName) missing.push('Applicant Full Name');
+        if (!fthName) missing.push('Father / Husband Name');
+        if (!mthName) missing.push("Mother's Name");
+        if (!gender) missing.push('Gender');
+        if (!/^\d{2}\/\d{2}\/\d{4}$/.test(dob)) missing.push('Date of Birth (DD/MM/YYYY)');
+        if (!/^[6-9]\d{9}$/.test(mobile)) missing.push('Valid 10-digit Mobile Number');
+        if (!/^\d{12}$/.test(aadhaar)) missing.push('Valid 12-digit Aadhaar Number');
+        if (!dist) missing.push('District');
+        if (!taluka) missing.push('Taluka');
+        if (!village) missing.push('Village / Town (Mouje)');
+        if (!/^\d{6}$/.test(pin)) missing.push('Valid 6-digit PIN Code');
+        if (!addr) missing.push('Residential Address');
+        if (!ration) missing.push('Ration Card BarCode No.');
+        if (!caste) missing.push('Caste Category');
+        if (!occ) missing.push('Occupation');
+        if (!income || Number(income) < 0) missing.push('Annual Family Income');
+        if (!familyCount || Number(familyCount) < 1) missing.push('Total Family Members');
+        if (!bpl) missing.push('BPL Card Holder status');
+        if (!purpose) missing.push('Purpose of Certificate');
+        if (captchaInput.toUpperCase() !== currentCaptcha.toUpperCase()) {
+          missing.push('Matching Security Code (CAPTCHA)');
+        }
+        if (!consentEl || !consentEl.checked) {
+          missing.push('Legal Declaration Consent checkbox');
+        }
+
+        if (missing.length > 0) {
+          showBanner('error', 'Submission Blocked — Please complete/correct:', [
+            missing.join(', ')
+          ]);
+          return;
+        }
+
+        var refId = 'GJ-INC-' + String(Math.floor(100000 + Math.random() * 900000));
+        showBanner('success', 'Application Submitted Successfully (Offline Simulation)', [
+          'Reference ID: ' + refId,
+          'Applicant: ' + appName + ' (C/O ' + fthName + ')',
+          'Jurisdiction: ' + village + ', Taluka ' + taluka + ', District ' + dist,
+          'Annual Family Income Declared: INR ' + income + ' • Purpose: ' + purpose
+        ]);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        formEl.reset();
+        if (talukaTimer !== null) {
+          clearTimeout(talukaTimer);
+          talukaTimer = null;
+        }
+        if (villageTimer !== null) {
+          clearTimeout(villageTimer);
+          villageTimer = null;
+        }
+        setSelectOptions(talukaEl, []);
+        setSelectOptions(villageEl, []);
+        bannerEl.className = 'banner';
+        bannerEl.innerHTML = '';
+        drawCaptcha();
+      });
+
+      drawCaptcha();
+    })();
+  </script>
+</body>
+</html>
