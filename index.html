@@ -4,9 +4,210 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sahaj-Gov — Accessibility Workbench</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: "Noto Sans Gujarati", "Noto Sans Devanagari", "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.4;
+        color: #0F172A;
+        background-color: #CBD5E1;
+      }
+
+      .workbench-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 55fr) minmax(420px, 45fr);
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        gap: 1px;
+        background-color: #CBD5E1;
+      }
+
+      .workbench-left {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        background-color: #E2E8F0;
+      }
+
+      .workbench-toolbar {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        background-color: #0F2942;
+        color: #FFFFFF;
+        border-top: 3px solid #D97706;
+        border-bottom: 1px solid #1E3A5F;
+      }
+
+      .workbench-toolbar-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .workbench-kicker {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #CBD5E1;
+        white-space: nowrap;
+      }
+
+      .workbench-switcher {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 2px;
+        border-radius: 10px;
+        background-color: #091B2D;
+        border: 1px solid #33557A;
+      }
+
+      .wb-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.25;
+        cursor: pointer;
+        transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), color 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .wb-btn:active {
+        transform: scale(0.98);
+      }
+
+      .wb-btn:focus-visible {
+        outline: 3px solid #FBBF24;
+        outline-offset: 2px;
+      }
+
+      .wb-portal-btn {
+        border: none;
+        background-color: transparent;
+        color: #E2E8F0;
+      }
+
+      .wb-portal-btn:hover {
+        background-color: #1E3A5F;
+        color: #FFFFFF;
+      }
+
+      .wb-portal-btn.is-active,
+      .wb-portal-btn[aria-pressed="true"] {
+        background-color: #FFFFFF;
+        color: #0F172A;
+        font-weight: 700;
+      }
+
+      .wb-reset-btn {
+        border: 1px solid #475569;
+        background-color: #1E3A5F;
+        color: #FFFFFF;
+      }
+
+      .wb-reset-btn:hover {
+        background-color: #274B78;
+      }
+
+      #portal-frame {
+        flex: 1 1 auto;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        border: 0;
+        display: block;
+        background-color: #FFFFFF;
+      }
+
+      .workbench-right {
+        min-width: 420px;
+        min-height: 0;
+        height: 100%;
+        overflow: hidden;
+        background-color: #F8FAFC;
+      }
+
+      @media (max-width: 860px) {
+        .workbench-grid {
+          grid-template-columns: 1fr;
+          grid-template-rows: 48vh 52vh;
+          grid-template-rows: 48dvh 52dvh;
+        }
+
+        .workbench-right {
+          min-width: 0;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div class="workbench-grid">
+      <section class="workbench-left" aria-label="Legacy e-governance portal viewer">
+        <div class="workbench-toolbar">
+          <div class="workbench-toolbar-group">
+            <span class="workbench-kicker">Legacy Portal</span>
+            <div class="workbench-switcher" role="group" aria-label="Select legacy portal">
+              <button
+                type="button"
+                class="wb-btn wb-portal-btn is-active"
+                data-portal="/portals/gujarat-income.html"
+                aria-pressed="true"
+              >
+                Gujarat Income Certificate
+              </button>
+              <button
+                type="button"
+                class="wb-btn wb-portal-btn"
+                data-portal="/portals/gujarat-712.html"
+                aria-pressed="false"
+              >
+                AnyROR 7/12 Land Record
+              </button>
+            </div>
+          </div>
+          <button type="button" id="reset-portal-btn" class="wb-btn wb-reset-btn">
+            Reset Portal
+          </button>
+        </div>
+        <iframe
+          id="portal-frame"
+          src="/portals/gujarat-income.html"
+          title="Legacy E-Governance Portal"
+        ></iframe>
+      </section>
+      <aside
+        id="sahaj-panel-root"
+        class="workbench-right"
+        aria-label="Sahaj-Gov accessibility companion"
+      ></aside>
+    </div>
     <script type="module" src="/src/workbench/main.ts"></script>
   </body>
 </html>
