@@ -1,4 +1,4 @@
-# Sahaj-Gov — Technical Specification (v1.3 — Final Lock)
+# Sahaj-Gov — Technical Specification (v1.4 - Final Lock)
 
 > **Project Identity:** **Sahaj-Gov** — A zero-backend, deterministic **client-side accessibility compiler** for India's legacy e-governance portals (ASP.NET WebForms, JSP, PHP).
 > **Delivery Target:** Single-day production build for live expo booth + Manifest V3 Chrome/Chromium extension proof.
@@ -475,7 +475,7 @@ Export: `classifySecurityControl(field: ExtractedField, doc: Document, env?: Dom
    * *Structural (Scoped to prevent flat-`<form>` blast radius):* `el` (`field.elements[0]`) satisfies ANY of:
      1. Enclosed in a `<tr>` that contains at most **2** actionable controls AND contains a matching `<canvas>`/`<img>`.
      2. Immediate `el.parentElement` is NOT `<form>` and NOT `<body>`, contains **only 1** actionable control (`el` itself), AND contains a matching `<canvas>`/`<img>`.
-     3. Preceding or following sibling elements within sibling index distance `<= 2` contain a matching `<canvas>`/`<img>` (either directly or inside a wrapper sibling) with **NO intervening actionable control** between that sibling and `el`.
+     3. A **preceding** sibling within sibling index distance `<= 2` contains a matching `<canvas>`/`<img>` (either directly or inside a wrapper sibling) with **NO intervening actionable control** between that sibling and `el`; **OR** a **following** sibling within sibling index distance `<= 2` contains a matching `<canvas>`/`<img>` (either directly or inside a wrapper sibling) with **NO intervening actionable control** between `el` and that sibling **AND** no actionable `text`/`number` input follows that media sibling within sibling index distance `<= 2`.
    * **OR** *Lexical:* `rawLabel` matches `/\b(captcha|security\s*code|verification\s*code|enter\s*(the\s*)?(characters|code|text)\s*(shown|above|below))\b/i`.
 2. **`OTP`** (applies ONLY when `field.tagType` is `'text'` or `'number'`):
    * Combined text matches `/\b(otp|one[\s-]?time[\s-]?pass(word|code)?)\b/i` AND (`constraints.maxLength === undefined` OR `constraints.maxLength <= 8`).
@@ -741,6 +741,7 @@ Because `jsdom`'s `Element.prototype.getBoundingClientRect()` returns `{ width: 
   * 3 `<input type="checkbox" name="docs">` collapse into **1** `ExtractedField` (`tagType: 'checkbox_group'`) with 3 `options`.
 * **Security Handoff Precision, Flat-`<form>` Isolation & Negative Guards:**
   * Flat `<form><input id="applicantName" placeholder="Full Name"><img id="imgCaptcha"><input id="code"></form>`: `#code` classifies as `CAPTCHA`, while `#applicantName` MUST return `undefined` (verifying no flat-`<form>` blast radius).
+  * Flat `<form><input id="applicantName" placeholder="Full Name"><input id="code"><img id="imgCaptcha"></form>`: `#code` classifies as `CAPTCHA`, while `#applicantName` MUST return `undefined`.
   * `<canvas class="seccode">` adjacent to text input → `CAPTCHA`.
   * Input `"Enter OTP"` with `maxlength="6"` → `OTP`.
   * Standalone checkbox with following 18-word `"I hereby declare..."` text (both inline sibling and following `<td>`) → `LEGAL_CONSENT`.
