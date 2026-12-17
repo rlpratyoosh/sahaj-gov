@@ -1,8 +1,8 @@
-# Sahaj-Gov — Blind Verification Suite Plan (`tests-plan.md`)
+# Sahaj-Gov — Blind Verification Suite Plan (`tests-plan.md` v1.1 — Locked)
 
 > **Owner:** Test-Writing LLM ONLY.
 > **Strict Context Isolation:** Author all tests strictly from **`spec.md` (v1.4)** alone. NEVER read `architecture.md`, `plan.md`, or `src/` implementation files, and NEVER create or modify any file outside `tests/`.
-> **Execution Order:** Run after M0 (repo scaffold) and commit `tests/` as read-only before implementation begins. Because `src/core/` does not exist yet during T1–T4, tests are expected to be in the red TDD state until the Developer LLM implements `src/core/`.
+> **Execution Order:** Run after M0 (repo scaffold) and commit `tests/` as read-only before implementation begins. Because `src/core/` does not exist yet during T1–T4, tests are expected to be in the red TDD state until `src/core/` is built.
 
 ---
 
@@ -37,7 +37,7 @@
   * `tests/unit/auditor.test.ts` — uses `createTestDomEnv()` to test all 7 `ViolationType` heuristics individually (`ORPHANED_INPUT` incl. missing vs. valid `aria-labelledby`, `MICRO_TOUCH_TARGET` `20×20` vs. `48×48`, `TABLE_LAYOUT_SOUP` using valid HTML5 `<table><tr><td><table><tr><td><input></td></tr></table></td></tr></table>` plus `<th>`/`role="presentation"` exemptions, `CONTRAST_FAILURE` incl. bold `19px` large-text `3.0` threshold, `TAB_ORDER_TRAP`, `BUREAUCRATIC_JARGON` single-count on `<td><span>` + `"7/12/2025"` guard + `<title>`/`<option>` exclusion, `COGNITIVE_OVERLOAD` 22 grouped fields vs. 10 grouped radios) and clean `>= 85` (`ACCESSIBLE`) vs. broken `<= 45` (`HIGH_FRICTION`) score bounds.
 * **Out of Scope:** Do NOT create or modify any file outside `tests/`.
 * **Contract Audit Checklist:**
-  1. Imports use exact paths (`../../src/core/env`, `../../src/core/contrast`, `../../src/core/auditor`).
+  1. Pin direct module imports ONLY: `../../src/core/env`, `../../src/core/contrast`, `../../src/core/auditor` — **NEVER** `../../src/core/index`.
   2. `mock-env.ts` uses `||` (not `??`) for `el.style.*` reads.
   3. Nested table HTML in `auditor.test.ts` uses valid `<tr><td>` wrappers so HTML5 parsing yields depth `2`.
 
@@ -53,8 +53,9 @@
     * Security Handoff precision: flat `<form>` CAPTCHA isolation in BOTH sibling orders (`<input><img id="imgCaptcha"><input>` AND `<input><input><img id="imgCaptcha">`), `<canvas class="seccode">`, `OTP` (`maxlength="6"`), `LEGAL_CONSENT` (both inline sibling and following `<td>`), and all 4 negative guards (`"Security Deposit"`, `"Verification Officer"`, `"Confirm Mobile"`, `"Aadhaar Number"`).
 * **Out of Scope:** Do NOT create or modify any file outside `tests/`.
 * **Contract Audit Checklist:**
-  1. Every test calls `extractFields(doc, env)` / `classifySecurityControl(field, doc, env)` with `createTestDomEnv()`.
-  2. Both flat-`<form>` sibling-order CAPTCHA cases assert `#applicantName` returns `undefined` and `#code` returns `'CAPTCHA'`.
+  1. Pin direct module imports ONLY: `../../src/core/extractor`, `../../src/core/security` (and `../../src/core/visibility` if called directly) — **NEVER** `../../src/core/index`.
+  2. Every test calls `extractFields(doc, env)` / `classifySecurityControl(field, doc, env)` with `createTestDomEnv()`.
+  3. Both flat-`<form>` sibling-order CAPTCHA cases assert `#applicantName` returns `undefined` and `#code` returns `'CAPTCHA'`.
 
 ### T3: Intent Classifier, AST Compiler & Validation Tests
 * **Read Scope:** `spec.md` §2, §3, §4.3 (B.3–B.4), §7.0, §7.1 (D).
@@ -67,7 +68,7 @@
     * `compileFormAST`: 1-card-per-field order, default `formId: 'sahaj-form-0'`, and first-seen `SectionTab[]` coverage of all card indices.
 * **Out of Scope:** Do NOT create or modify any file outside `tests/`.
 * **Contract Audit Checklist:**
-  1. Imports strictly match `spec.md` §3 & §4.3 (`matchCivicIntent`, `compileFormAST`, `validateCardValue`).
+  1. Pin direct module imports ONLY: `../../src/core/classifier`, `../../src/core/compiler` (and `../../src/core/registry` / `../../src/core/extractor` if needed) — **NEVER** `../../src/core/index`.
   2. No clone-specific fixtures or `src/ui/` imports.
 
 ### T4: Bi-Directional Syncer, Two-Hop Cascade & Static Purity Tests (Final Lock)
@@ -82,12 +83,14 @@
     * Single-hop cascade (`await vi.advanceTimersByTimeAsync(250)` → `onOptionsMutated(talukaId, opts, false)`) and two-hop `District → Taluka → Village` cascade (`await vi.advanceTimersByTimeAsync(600)` → both `Taluka` and `Village` emit `clearedValue: true`).
     * Clean teardown after `destroy()`.
   * `tests/purity.test.ts` — static source gate scanning `src/**/*.ts`, `public/portals/*.html`, and `index.html`:
+    * **Dynamic Directory Walk:** Recursively discover existing `.ts` files under `src/` and `.html` files under `public/portals/` (handling non-existent directories gracefully with `fs.existsSync`) — NEVER hardcode future `src/ui/` or `src/extension/` filenames so `purity.test.ts` runs cleanly at early milestones.
     * Safe comment stripping `.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(?<!:)\/\/.*$/gm, '')`.
     * Zero network APIs, zero storage APIs, zero external `https?://` URLs outside `http://www.w3.org/2000/svg` and `http://www.w3.org/1999/xhtml`.
     * Zero clone coupling in `src/core/` (`txtAppNm`, `txtFthNm`, `ddlDist`, `gujarat-income`, `gujarat-712`, `anyror`, `esamaj`, `waghodia`, `limda`, `parul`).
     * `public/manifest.json` assertions (`manifest_version === 3`, `action` present with `default_popup === undefined`, `background.type === 'module'`, permissions subset of `["activeTab", "scripting"]`, `host_permissions === undefined`).
 * **Out of Scope:** Do NOT create or modify any file outside `tests/`.
-* **Final Lock Gate:**
-  1. Verify all 7 files exist under `tests/` and zero files were touched outside `tests/`.
-  2. Commit immediately (`git commit -m "test: lock blind verification suite"`) and record the commit SHA for the M14 immutability check.
-
+* **Contract Audit Checklist:**
+  1. Pin direct module imports in `syncer-and-cascade.test.ts`: `../../src/core/compiler`, `../../src/core/syncer` (import `../../src/core/index` ONLY if explicitly testing `SahajEngine`).
+  2. `purity.test.ts` uses `fs.existsSync` + recursive walk rather than hardcoded file lists.
+  3. Verify all 7 files exist under `tests/` and zero files were touched outside `tests/`.
+  4. Commit immediately (`git commit -m "test: lock blind verification suite"`) and record the commit SHA for the M14 immutability check.
