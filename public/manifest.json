@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Sahaj-Gov",
+  "version": "1.0.0",
+  "description": "Zero-backend client-side accessibility compiler for legacy Indian e-governance portals",
+  "action": {},
+  "permissions": ["activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

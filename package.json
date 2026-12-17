@@ -1,0 +1,20 @@
+{
+  "name": "sahaj-gov",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-backend client-side accessibility compiler for legacy Indian e-governance portals",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:ext": "vite build --config vite.ext.content.config.ts && vite build --config vite.ext.bg.config.ts",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  }
+}
